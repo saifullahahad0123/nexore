@@ -1,0 +1,231 @@
+.certificate-page {
+  min-height: 85vh;
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #080d1c, #101b35, #17102e);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Header */
+
+.certificate-header {
+  text-align: center;
+  max-width: 700px;
+  margin-bottom: 35px;
+}
+
+.certificate-tag {
+  display: inline-block;
+  color: #38bdf8;
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.certificate-header h1 {
+  font-size: 42px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #38bdf8, #a78bfa);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.certificate-header p {
+  color: #aab6d3;
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+/* Search */
+
+.certificate-search {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 15px;
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(15px);
+}
+
+.certificate-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 15px;
+}
+
+.certificate-search input::placeholder {
+  color: #8995b1;
+}
+
+.certificate-search button {
+  padding: 14px 22px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #2563eb, #9333ea);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.certificate-search button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(59,130,246,0.4);
+}
+
+/* Error */
+
+.certificate-error {
+  margin-top: 25px;
+  padding: 15px 25px;
+  border-radius: 10px;
+  color: #ff7777;
+  background: rgba(255,0,0,0.08);
+}
+
+/* Result */
+
+.certificate-result {
+  width: 100%;
+  max-width: 850px;
+  margin-top: 45px;
+  padding: 35px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+  animation: certificateFade 0.5s ease;
+}
+
+.verified-badge {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 30px;
+  background: rgba(34,197,94,0.12);
+  color: #4ade80;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.certificate-result h2 {
+  font-size: 27px;
+  margin-bottom: 25px;
+}
+
+/* Details */
+
+.certificate-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.certificate-details p {
+  padding: 15px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.certificate-details strong {
+  color: #60a5fa;
+  font-size: 13px;
+}
+
+.certificate-details span {
+  color: #e2e8f0;
+  font-size: 15px;
+}
+
+/* Certificate Image */
+
+.certificate-preview {
+  width: 100%;
+  padding: 10px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.certificate-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Download */
+
+.certificate-download {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #2563eb, #9333ea);
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.certificate-download:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(59,130,246,0.4);
+  color: white;
+}
+
+/* Animation */
+
+@keyframes certificateFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .certificate-page {
+    padding: 55px 15px;
+  }
+
+  .certificate-header h1 {
+    font-size: 30px;
+  }
+
+  .certificate-search {
+    flex-direction: column;
+  }
+
+  .certificate-search button {
+    width: 100%;
+  }
+
+  .certificate-result {
+    padding: 20px;
+  }
+
+  .certificate-details {
+    grid-template-columns: 1fr;
+  }
+}

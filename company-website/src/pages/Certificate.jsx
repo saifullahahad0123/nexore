@@ -1,102 +1,109 @@
 import { useState } from "react";
-import { Search, Download, ShieldCheck } from "lucide-react";
+import certificates from "../data/certificates";
+import "./Certificate.css";
 
-export default function Certificate() {
+function Certificate() {
   const [referenceNo, setReferenceNo] = useState("");
   const [certificate, setCertificate] = useState(null);
-  const [searched, setSearched] = useState(false);
+  const [error, setError] = useState("");
 
-  const verifyCertificate = (e) => {
+  function handleSearch(e) {
     e.preventDefault();
 
-    const certificates =
-      JSON.parse(localStorage.getItem("certificates")) || [];
-
-    const found = certificates.find(
-      (cert) =>
-        cert.referenceNo?.toLowerCase() ===
+    const result = certificates.find(
+      (item) =>
+        item.referenceNo.toLowerCase() ===
         referenceNo.trim().toLowerCase()
     );
 
-    setCertificate(found || null);
-    setSearched(true);
-  };
+    if (result) {
+      setCertificate(result);
+      setError("");
+    } else {
+      setCertificate(null);
+      setError("Certificate not found. Please check your reference number.");
+    }
+  }
 
   return (
-    <div className="student-certificate-page">
-      <div className="certificate-search-card">
-        <ShieldCheck size={55} />
+    <div className="certificate-page">
+      <div className="certificate-header">
+        <span className="certificate-tag">NEXORE TECHNOLOGIES</span>
 
-        <h1> Certificate Verification</h1>
+        <h1>Certificate Verification</h1>
 
         <p>
-          Enter your certificate reference number to view and download
-          your certificate.
+          Verify your internship certificate using your unique
+          certificate reference number.
         </p>
-
-        <form onSubmit={verifyCertificate}>
-          <input
-            type="text"
-            placeholder="Enter Reference Number"
-            value={referenceNo}
-            onChange={(e) => setReferenceNo(e.target.value)}
-            required
-          />
-
-          <button type="submit">
-            <Search size={18} />
-            Find Certificate
-          </button>
-        </form>
       </div>
 
-      {searched && !certificate && (
-        <div className="certificate-not-found">
-          <h2>Certificate Not Found</h2>
-          <p>
-            No certificate was found for reference number:
-            {" "}{referenceNo}
-          </p>
-          <p>Please check your reference number.</p>
+      <form className="certificate-search" onSubmit={handleSearch}>
+        <input
+          type="text"
+          placeholder="Enter Reference Number"
+          value={referenceNo}
+          onChange={(e) => setReferenceNo(e.target.value)}
+          required
+        />
+
+        <button type="submit">Search Certificate</button>
+      </form>
+
+      {error && (
+        <div className="certificate-error">
+          {error}
         </div>
       )}
 
       {certificate && (
-        <div className="student-certificate-result">
-          <div className="certificate-success">
-            <ShieldCheck size={30} />
-            <div>
-              <h2>Certificate Record Found</h2>
-              <p>
-                A certificate record with this reference number exists.
-              </p>
-            </div>
+        <div className="certificate-result">
+          <div className="verified-badge">
+            ✓ Certificate Found
           </div>
 
-          <div className="student-details">
-            <p><strong>Student:</strong> {certificate.studentName}</p>
-            <p><strong>Email:</strong> {certificate.email}</p>
-            <p><strong>Course:</strong> {certificate.course}</p>
-            <p><strong>Reference No:</strong> {certificate.referenceNo}</p>
+          <h2>Certificate Details</h2>
+
+          <div className="certificate-details">
+            <p>
+              <strong>Reference Number:</strong>
+              <span>{certificate.referenceNo}</span>
+            </p>
+
+            <p>
+              <strong>Student Name:</strong>
+              <span>{certificate.studentName}</span>
+            </p>
+
+            <p>
+              <strong>Course:</strong>
+              <span>{certificate.course}</span>
+            </p>
+
+            <p>
+              <strong>Issue Date:</strong>
+              <span>{certificate.issueDate}</span>
+            </p>
           </div>
 
-          <div className="certificate-image">
+          <div className="certificate-preview">
             <img
               src={certificate.image}
-              alt="Student internship certificate"
+              alt="Student Certificate"
             />
           </div>
 
           <a
             href={certificate.image}
-            download={`${certificate.referenceNo}-Certificate.jpg`}
-            className="download-certificate"
+            download
+            className="certificate-download"
           >
-            <Download size={19} />
-            Download Certificate
+            Download Certificate ↓
           </a>
         </div>
       )}
     </div>
   );
 }
+
+export default Certificate;
