@@ -10,7 +10,7 @@ function About() {
         <div>
           <h2>Who We Are</h2>
           <p>
-            Nexora Technologies is a software development initiative
+            Nexore Technologies is a software development initiative
             focused on creating modern digital solutions.
           </p>
 

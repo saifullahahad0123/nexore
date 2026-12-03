@@ -53,11 +53,11 @@ function AdminLogin() {
 
         {error && <p style={{ color: "#ff6b6b" }}>{error}</p>}
 
-        <p style={{ marginTop: "20px" }}>
+        {/* <p style={{ marginTop: "20px" }}>
           Demo email: admin@nexora.demo
           <br />
           Demo password: Demo@123
-        </p>
+        </p> */}
       </div>
     </section>
   );

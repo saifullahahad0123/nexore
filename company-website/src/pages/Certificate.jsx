@@ -27,7 +27,7 @@ export default function Certificate() {
       <div className="certificate-search-card">
         <ShieldCheck size={55} />
 
-        <h1>Student Certificate Verification</h1>
+        <h1> Certificate Verification</h1>
 
         <p>
           Enter your certificate reference number to view and download
@@ -78,7 +78,6 @@ export default function Certificate() {
             <p><strong>Email:</strong> {certificate.email}</p>
             <p><strong>Course:</strong> {certificate.course}</p>
             <p><strong>Reference No:</strong> {certificate.referenceNo}</p>
-            <p><strong>Issue Date:</strong> {certificate.issueDate}</p>
           </div>
 
           <div className="certificate-image">

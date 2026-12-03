@@ -4,7 +4,7 @@ function Footer() {
   return (
     <footer className="footer">
       <div>
-        <h2>NEXORA</h2>
+        <h2>NEXORE</h2>
         <p>Building Digital Experiences Through Technology.</p>
       </div>
 
@@ -23,7 +23,7 @@ function Footer() {
       </div>
 
       <p className="copyright">
-        © 2026 Nexora Technologies. All Rights Reserved.
+        © 2022 Nexore Technologies. All Rights Reserved.
       </p>
     </footer>
   );

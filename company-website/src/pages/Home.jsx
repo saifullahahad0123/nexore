@@ -27,7 +27,7 @@ function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <span className="badge">WELCOME TO NEXORA TECHNOLOGIES</span>
+          <span className="badge">WELCOME TO NEXORE TECHNOLOGIES</span>
 
           <h1>
             We Build The <span>Digital Future</span>

@@ -11,7 +11,7 @@ function Navbar() {
 
         <Code2 size={28} />
 
-        <span>NEXORA</span>
+        <span>NEXORE</span>
 
       </Link>
 
