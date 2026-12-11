@@ -7,18 +7,18 @@ const certificates = [
     image: "/certificates/NEXORE.png"
   },
   {
-    referenceNo: "NEX002",
-    studentName: "Rahul Kumar",
-    course: "React Development",
-    issueDate: "04 December 2026",
-    image: "/certificates/NEX002.jpg"
+    referenceNo: "NEXORE/TPS/26/372",
+    studentName: "Saifullah ahad",
+    course: "MERN Full stack Development",
+    issueDate:  " 15-july-2026",
+    image: "/certificates/saifullah.png"
   },
   {
-    referenceNo: "NEX003",
-    studentName: "Aman Khan",
-    course: "Python Development",
-    issueDate: "04 December 2026",
-    image: "/certificates/NEX003.jpg"
+    referenceNo: "NEXORE/TPS/26/377",
+    studentName: "Muzamil akbar dar",
+    course: "MERN Full stack Development",
+    issueDate: "15-july-2026",
+    image: "/certificates/muzamil.png"
   }
 ];
 

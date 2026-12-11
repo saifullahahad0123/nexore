@@ -997,3 +997,11 @@ a {
     padding: 22px;
   }
 }
+
+
+.navbar-logo {
+  width: 150px;
+  height: 50px;
+  object-fit: contain;
+  display: block;
+}
